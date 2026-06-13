@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños Andy!</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. CONFIGURACIÓN GENERAL Y FONDO PIXELEADO
+           ========================================================================== */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial Rounded MT Bold', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: url('fondo_pixel.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: blur(2px);
+            opacity: 0.8;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 8px 8px;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* ==========================================================================
+           2. TEXTO / TÍTULO ELEGANTE
+           ========================================================================== */
+        .header-title {
+            font-family: 'Great Vibes', cursive;
+            color: #ff477e;
+            text-shadow: 2px 2px 0px #fff, 4px 4px 10px rgba(255, 71, 126, 0.3), 0 0 20px rgba(255, 255, 255, 0.8);
+            font-size: 4.5rem; 
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            z-index: 5;
+            animation: bounce 2s infinite;
+        }
+
+        /* ==========================================================================
+           3. ESCENARIO PRINCIPAL Y GALERÍA EN CORAZÓN (CON CONTENEDOR FLIP)
+           ========================================================================== */
+        .stage {
+            position: relative;
+            width: 90vw;
+            max-width: 800px;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .heart-gallery {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        /* Contenedor del efecto voltear tarjeta */
+        .photo-card {
+            position: absolute;
+            width: 110px; 
+            height: 110px;
+            perspective: 1000px;
+            pointer-events: auto;
+            cursor: pointer;
+        }
+
+        .photo-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            border-radius: 12px;
+        }
+
+        /* Cuando pasas el mouse, se voltea la tarjeta */
+        .photo-card:hover .photo-inner {
+            transform: rotateY(180deg) scale(1.1);
+        }
+
+        .photo-front, .photo-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            border: 3px solid white;
+            box-sizing: border-box;
+        }
+
+        .photo-front img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 9px;
+            display: block;
+        }
+
+        /* Cara trasera donde va el mensajito corto */
+        .photo-back {
+            background: linear-gradient(135deg, #ff477e, #ff85a2);
+            color: white;
+            transform: rotateY(180deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            padding: 8px;
+            font-family: sans-serif;
+            font-weight: bold;
+            line-height: 1.2;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        /* Coordenadas del Corazón asignadas a las tarjetas */
+        .p1 { top: 5%; left: 12%; }
+        .p2 { top: 32%; left: 3%; }
+        .p3 { top: 62%; left: 12%; }
+        .p4 { top: 85%; left: 32%; }
+
+        .p5 { top: 5%; right: 12%; }
+        .p6 { top: 32%; right: 3%; }
+        .p7 { top: 62%; right: 12%; }
+        .p8 { top: 85%; right: 32%; }
+
+        /* ==========================================================================
+           4. BLOQUE CENTRAL (ANDREA + PASTEL INTERACTIVO)
+           ========================================================================== */
+        .center-piece {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: swing ease-in-out 3s infinite alternate;
+            transform-origin: center top;
+        }
+
+        .party-hat {
+            width: 70px;
+            height: 85px;
+            position: absolute;
+            top: -65px; 
+            z-index: 12;
+            filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.15));
+        }
+
+        .profile-pic {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 6px solid #fff;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            object-fit: cover;
+            z-index: 11;
+        }
+
+        .cake {
+            width: 110px;
+            height: 110px;
+            margin-top: -30px; 
+            z-index: 13;
+            filter: drop-shadow(0px 6px 10px rgba(0,0,0,0.15));
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .cake:hover {
+            transform: scale(1.1); /* Crece un poquito para avisar que es un botón */
+        }
+
+        .cake:active {
+            transform: scale(0.95);
+        }
+
+        /* ==========================================================================
+           5. LA CARTA SECRETA (MODAL VENTANA FLOTANTE)
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .letter-box {
+            background: #fff5f7;
+            width: 90%;
+            max-width: 450px;
+            padding: 30px;
+            border-radius: 20px;
+            border: 4px solid #ff477e;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            transform: scale(0.7);
+            transition: transform 0.4s ease;
+            position: relative;
+        }
+
+        .modal-overlay.active .letter-box {
+            transform: scale(1);
+        }
+
+        .letter-title {
+            font-family: 'Great Vibes', cursive;
+            color: #ff477e;
+            font-size: 3rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .letter-text {
+            font-family: 'Arial', sans-serif;
+            color: #4a4a4a;
+            font-size: 1rem;
+            line-height: 1.6;
+            text-align: justify;
+            max-height: 250px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .close-btn {
+            margin-top: 20px;
+            background: #ff477e;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Arial Rounded MT Bold', sans-serif;
+            box-shadow: 0 4px 10px rgba(255,71,126,0.3);
+            transition: background 0.2s;
+        }
+
+        .close-btn:hover {
+            background: #ff1493;
+        }
+
+        /* Estilos del Confeti */
+        .papelito {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -20px;
+            z-index: 9999;
+            pointer-events: none;
+            border-radius: 2px;
+            animation: caer linear forwards;
+        }
+
+        /* ==========================================================================
+           6. ANIMACIONES (KEYFRAMES)
+           ========================================================================== */
+        @keyframes swing {
+            0% { transform: rotate(-6deg); }
+            100% { transform: rotate(6deg); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes caer {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg); opacity: 0.3; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="header-title">¡Feliz Cumple 25, Andrea! 💖</h1>
+
+    <div class="stage">
+        
+        <div class="heart-gallery">
+            <div class="photo-card p1">
+                <div class="photo-inner">
+                    <div class="photo-front"><img src="img5.jpg" alt="Andy 5"></div>
+                    <div class="photo-back">¡Me encantan tus ojitos! 😍</div>
+                </div>
+            </div>
+            <div class="photo-card p2">
+                <div class="photo-inner">
+                    <div class="photo-front"><img src="img6.jpg" alt="Andy 6"></div>
+                    <div class="photo-back">Aún recurdo ese dia ✨</div>
+                </div>
+            </div>
+            <div class="photo-card p3">
+                <div class="photo-inner">
+                    <div class="photo-front"><img src="img7.jpg" alt="Andy 7"></div>
+                    <div class="photo-back">Me gusta como te miras siempre 👩‍❤️‍👨</div>
+                </div>
+            </div>
+            <div class="photo-card p4">
+                <div class="photo-inner">
+                    <div class="photo-front"><img src="img8.jpg" alt="Andy 8"></div>
+                    <div class="photo-back">Eres mi paisaje favorito 👑</div>
+                </div>
+            </div>
+            
+            <div class="photo-card p5">
+                <div class="photo-inner">
+                    <div class="photo-front"><img src="img1.jpg" alt="Andy 1"></div>
+                    <div class="photo-back">¡Felices 25, mi amor! 🎂</div>
+                </div>
+            </div>
+            <div class="photo-card p6">
+                <div class="photo-inner">
+                    <div class="photo-front"><img src="img2.jpg" alt="Andy 2"></div>
+                    <div class="photo-back">Gracias por tanto ❤️</div>
+                </div>
+            </div>
+            <div class="photo-card p7">
+                <div class="photo-inner">
+                    <div class="photo-front"><img src="img3.jpg" alt="Andy 3"></div>
+                    <div class="photo-back">Haces mi mundo feliz 🌍</div>
+                </div>
+            </div>
+            <div class="photo-card p8">
+                <div class="photo-inner">
+                    <div class="photo-front"><img src="img4.jpg" alt="Andy 4"></div>
+                    <div class="photo-back">Por mil aventuras más juntos 🚀</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="center-piece">
+            <svg class="party-hat" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="50,15 15,100 85,100" fill="#ff477e" stroke="#fff" stroke-width="3"/>
+                <circle cx="50" cy="15" r="8" fill="#ffeb3b" />
+                <circle cx="35" cy="50" r="5" fill="#b0e0e6" />
+                <circle cx="65" cy="70" r="5" fill="#ffeb3b" />
+                <circle cx="50" cy="80" r="5" fill="#ffffff" />
+                <path d="M 15 100 Q 50 120 85 100" fill="none" stroke="#fff" stroke-dasharray="3,3" stroke-width="2"/>
+            </svg>
+            
+            <img src="img_principal.jpg" alt="Andrea" class="profile-pic">
+            
+            <svg id="pastel-btn" class="cake" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="50" cy="85" rx="40" ry="10" fill="#e0e0e0" />
+                <path d="M 20 55 Q 50 65 80 55 L 80 80 Q 50 90 20 80 Z" fill="#ffc2d1" />
+                <path d="M 20 55 Q 35 65 50 55 Q 65 65 80 55 L 80 63 Q 65 73 50 63 Q 35 73 20 63 Z" fill="#ff477e" />
+                <rect x="46" y="25" width="8" height="30" rx="2" fill="#b0e0e6" />
+                <path d="M 46 25 Q 50 35 54 25 Z" fill="#b0e0e6" />
+                <path d="M 50 10 Q 54 18 50 25 Q 46 18 50 10 Z" fill="#ffeb3b" />
+            </svg>
+        </div>
+
+    </div>
+
+    <div id="carta-modal" class="modal-overlay">
+        <div class="letter-box">
+            <h2 class="letter-title">Para ti, Andrea...</h2>
+            <div class="letter-text">
+                ¡Feliz cumpleaños, mi amor! Hoy celebras tus 25 años en grande y quería darte un detalle único, tal como tú lo eres para mí. Gracias por cada sonrisa, cada momento y por iluminar mi vida todos los días. Espero que te encante esta pequeña página diseñada especialmente para ti. Que este año esté lleno de metas cumplidas, risas y muchísimo amor. ¡Te adoro! ❤️
+            </div>
+            <button id="cerrar-btn" class="close-btn">Cerrar con amor 💖</button>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const colores = ['#ff477e', '#ff1493', '#b0e0e6', '#ffeb3b', '#4caf50', '#ff9800'];
+            let intervaloConfeti = 100; // Velocidad normal
+
+            // Función base para crear un papelito
+            function crearPapelito() {
+                const papelito = document.createElement('div');
+                papelito.classList.add('papelito');
+                
+                const colorAleatorio = colores[Math.floor(Math.random() * colores.length)];
+                const posicionX = Math.random() * 100; 
+                const velocidad = Math.random() * 3 + 2; 
+                const tamaño = Math.random() * 8 + 6; 
+
+                papelito.style.backgroundColor = colorAleatorio;
+                papelito.style.left = posicionX + 'vw';
+                papelito.style.width = tamaño + 'px';
+                papelito.style.height = (tamaño * 0.6) + 'px'; 
+                papelito.style.animationDuration = velocidad + 's';
+                
+                document.body.appendChild(papelito);
+
+                setTimeout(() => { papelito.remove(); }, velocidad * 1000);
+            }
+
+            // Iniciar lluvia de fondo normal
+            let lluviaConfeti = setInterval(crearPapelito, intervaloConfeti);
+
+            // ELEMENTOS INTERACTIVOS (Pastel y Ventana Modal)
+            const pastel = document.getElementById('pastel-btn');
+            const modal = document.getElementById('carta-modal');
+            const botonCerrar = document.getElementById('cerrar-btn');
+
+            // Al hacer clic en el pastel...
+            pastel.addEventListener('click', () => {
+                modal.classList.add('active'); // Muestra la carta
+                
+                // Explota confeti masivo de golpe
+                for(let i=0; i<50; i++) {
+                    setTimeout(crearPapelito, Math.random() * 600);
+                }
+            });
+
+            // Al cerrar la carta...
+            botonCerrar.addEventListener('click', () => {
+                modal.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
